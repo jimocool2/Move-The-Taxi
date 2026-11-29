@@ -11,7 +11,6 @@ namespace Move_The_Taxi
   {
     public static ILog log = LogManager.GetLogger($"{nameof(Move_The_Taxi)}.{nameof(Mod)}").SetShowsErrorsInUI(false);
     public static Setting Settings;
-    private Setting m_Setting;
 
     public void OnLoad(UpdateSystem updateSystem)
     {
@@ -20,25 +19,23 @@ namespace Move_The_Taxi
       if (GameManager.instance.modManager.TryGetExecutableAsset(this, out var asset))
         log.Info($"Current mod asset at {asset.path}");
 
-      m_Setting = new Setting(this);
-      m_Setting.RegisterInOptionsUI();
-      GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(m_Setting));
+      Settings = new Setting(this);
+      Settings.RegisterInOptionsUI();
+      GameManager.instance.localizationManager.AddSource("en-US", new LocaleEN(Settings));
 
+      AssetDatabase.global.LoadSettings(nameof(Move_The_Taxi), Settings, new Setting(this));
 
-      AssetDatabase.global.LoadSettings(nameof(Move_The_Taxi), m_Setting, new Setting(this));
-      Settings = m_Setting;
-
-      // Anchored with the same interval, so it inherits TaxiStandSystem's frame offset; it disables and replaces that system.
+      // Both anchored with their anchor's interval, so they inherit its frame offset. Vanilla stays enabled.
       updateSystem.UpdateAfter<TaxiStandBalanceSystem, TaxiStandSystem>(SystemUpdatePhase.GameSimulation);
+      updateSystem.UpdateBefore<TaxiStandRequestVetoSystem, TaxiDispatchSystem>(SystemUpdatePhase.GameSimulation);
     }
 
     public void OnDispose()
     {
       log.Info(nameof(OnDispose));
-      if (m_Setting != null)
+      if (Settings != null)
       {
-        m_Setting.UnregisterInOptionsUI();
-        m_Setting = null;
+        Settings.UnregisterInOptionsUI();
       }
     }
   }
