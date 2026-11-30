@@ -1,14 +1,37 @@
 ﻿<Publish>
 	<!--Id must be set in order to update existed mod. it is not required for publishing mod for the first time-->
-	<ModId Value="" />
+	<ModId Value="170283" />
 	<!--Name of the mod to display to players-->
-	<DisplayName Value="Move_The_Taxi" />
+	<DisplayName Value="Move The Taxi" />
 	<!--Short description of the mod-->
-	<ShortDescription Value="This is a short description" />
+	<ShortDescription Value="This mod changes how taxis and taxi stands work." />
 	<!--Long description of the mod. Single line or multi line. Supports minimal markdown subset-->
-	<!--LongDescription Value="This is a long description" /-->
 	<LongDescription>
-This is a long description
+# Move The Taxi
+
+Taxis queuing at stands nobody uses, while passengers pile up at others? Move The Taxi sends idle cabs where they're needed.
+
+## What it does
+
+Move The Taxi changes how taxi stands work. Instead of a crowd of taxis queuing at one stand while another stand has passengers waiting, idle taxis are kept in check and sent where they are needed.
+
+- **Fewer idle taxis per stand.** Each stand keeps only a few taxis when nobody is waiting, so taxis no longer pile up and block the road. Stands with a bay and stands on a driving lane can use different reserves.
+- **Extra idle taxis leave.** Once a taxi has stood idle longer than the timeout, it leaves if the stand holds more taxis than its reserve.
+- **Idle taxis move to where they are needed.** A taxi that has been idle for a while can be sent to a stand that has passengers waiting, or to an empty stand, if it is within reach and its depot serves that district.
+- **Starved stands ask again sooner.** A stand that keeps failing to get a taxi backs off less, so it is not left waiting for hours.
+- **Stands with passengers come first.** Taxis are dispatched to stands with waiting passengers before empty ones.
+
+## Good to know
+
+- **Safe to remove.** This mod does not write anything to the savegame, so it can be removed at any time without affecting the game.
+- **It is safe to switch off.** The **Enable mod** option returns the unmodified base game behaviour immediately.
+- **Keep reserve at 0 on driving lanes.** Taxis waiting on a normal lane block traffic, so the default for stands without a bay is 0. Stands with a bay keep 3 by default, which is also the base game's value and the most the mod allows.
+- **It follows the in-game clock.** Idle timeouts are measured in in-game minutes, and the mod measures the day length itself, so it still works when another mod changes how long a day is.
+
+## Compatibility
+Tested with the following mods:
+- Road Builder
+- Realistic PathFinding
 	</LongDescription>
 	<!--Thumbnail-->
 	<Thumbnail Value="Properties/Thumbnail.png" />
@@ -17,19 +40,19 @@ This is a long description
 	<!--Tag, can be set multiple times-->
 	<Tag Value="" />
 	<!--Link to the forum post where the mod can be discussed-->
-	<ForumLink Value="" />
+	<!-- <ForumLink Value="" /> -->
 	<!--Version of the mod-->
 	<ModVersion Value="1.0" />
 	<!--Recommended version of the base game to use the mod-->
-	<GameVersion Value="1.0.*" />
+	<GameVersion Value="1.6.*" />
 	<!--Dependency for the mod, can be set multiple times-->
 	<Dependency Id="" />
 	<!--Required DLC, can be set multiple times. Supported values are "Landmark Buildings", "San Fransisco Set", "Beach Properties", "Urban Promenades", "Modern Architecture"-->
 	<RequiredDLC Value="" />
 	<!--Change log for new version. Single line or multi line. Supports minimal markdown subset-->
-	<ChangeLog Value="" />
-	<!--<ChangeLog>
-	</ChangeLog>-->
+	<ChangeLog>
+* Initial release
+	</ChangeLog>
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-	<ExternalLink Type="" Url="" />
+	<!-- <ExternalLink Type="" Url="" /> -->
 </Publish>
