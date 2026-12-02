@@ -40,7 +40,7 @@ Tested with the following mods:
 	<!--Tag, can be set multiple times-->
 	<Tag Value="" />
 	<!--Link to the forum post where the mod can be discussed-->
-	<!-- <ForumLink Value="" /> -->
+	<!--<ForumLink Value="" />-->
 	<!--Version of the mod-->
 	<ModVersion Value="1.0" />
 	<!--Recommended version of the base game to use the mod-->
@@ -54,5 +54,5 @@ Tested with the following mods:
 * Initial release
 	</ChangeLog>
 	<!--External link, can be set multiple times. supported types are "discord", "github", "youtube", "twitch", "twitter", "x", "paypal", "patreon", "buymeacoffee", "kofi", "crowdin", "gitlab", "gofundme", "bluesky"-->
-	<!-- <ExternalLink Type="" Url="" /> -->
+	<ExternalLink Type="github" Url="https://github.com/jimocool2/Move-The-Taxi" />
 </Publish>
